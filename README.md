@@ -1,116 +1,159 @@
-TextPro API
+✨ TEXTPRO
 
-A simple Node.js REST API wrapper for generating text effects using TextPro.me.
+Turn Plain Text Into Creative Visuals.
 
-Overview
+<p align="center">
+  A lightweight REST API wrapper for text effects.
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express.js-API-black?style=for-the-badge&logo=express" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6%2B-yellow?style=for-the-badge&logo=javascript" />
+  <img src="https://img.shields.io/badge/Open%20Source-♥-purple?style=for-the-badge" />
+</p>---
 
-TextPro API is an experimental project built with Node.js and Express.js. It sends requests to predefined TextPro.me text effect pages using Axios.
+◈ About
 
-Current Features
+TextPro is a Node.js-based REST API project that connects with TextPro.me to process creative text-effect requests.
 
-- Advanced Glow Text Effect
-- Blackpink Logo Style
-- HTTP request handling with Axios
-- Express.js server
-- Configurable server port
+Designed with simplicity and extensibility in mind, it provides a starting point for developers who want to integrate text effects into their applications.
 
-Technologies
+⚡ Features
 
-- Node.js
-- Express.js
-- Axios
-- Body-parser
-- JavaScript
+Feature| Description
+🎨 Text Effects| Predefined creative text styles
+🚀 REST API| Simple HTTP-based interface
+⚙️ Express.js| Lightweight server architecture
+📡 Axios| HTTP request handling
+🛡️ Validation| Basic request validation
+⏱️ Timeout| Configurable upstream request timeout
+📦 JSON| Structured API responses
 
-Installation
+🎭 Available Effects
 
-Clone the repository:
-
-git clone https://github.com/ganja20/Textpro.git
-
-Navigate to the project directory:
-
-cd Textpro
-
-Install dependencies:
-
-npm install
-
-Configuration
-
-The default server port is "3000".
-
-You can configure a different port using the "PORT" environment variable.
-
-API Reference
-
-GET /textpro
-
-The application defines a text effect endpoint.
-
-Query parameters:
-
-Parameter| Description
-"number"| Selects a predefined text effect
-"text"| Text to be used in the effect
-
-Currently configured effects:
-
-Number| Effect
+ID| Effect
 "1"| Advanced Glow
 "2"| Blackpink Logo
 
-Example request format:
+Additional effects may be introduced in future releases.
+
+🧩 Getting Started
+
+Requirements
+
+- Node.js
+- npm
+- Internet connection
+
+Installation
+
+git clone https://github.com/ganja20/Textpro.git
+
+cd Textpro
+
+npm install
+
+Run Locally
+
+npm start
+
+The server runs on port "3000" by default.
+
+Set a custom port using the "PORT" environment variable.
+
+🔌 API Reference
+
+Base URL
+
+http://localhost:3000
+
+Health Check
+
+GET /health
+
+Available Effects
+
+GET /effects
+
+Text Effect Request
 
 GET /textpro?number=1&text=Hello
 
-Note: The endpoint implementation and upstream response parsing are currently incomplete. This example describes the intended request format, not a verified working response.
+Query Parameters
 
-Project Structure
+Parameter| Type| Required| Description
+"number"| Integer| Yes| Effect ID
+"text"| String| Yes| Text input
+
+Response Format
+
+{
+  "success": true,
+  "effect": "Advanced Glow",
+  "message": "Upstream request completed.",
+  "contentType": "text/html",
+  "result": "..."
+}
+
+The actual upstream response may differ. Image generation and image URL extraction are not yet guaranteed.
+
+📁 Project Structure
 
 Textpro/
+│
 ├── app.js
 ├── package.json
+├── package-lock.json
 └── README.md
 
-Roadmap
+🗺️ Roadmap
 
-- [ ] Complete API endpoint implementation
-- [ ] Parse generated image URLs correctly
-- [ ] Add input validation
-- [ ] Improve error handling
-- [ ] Add more text effects
-- [ ] Add API documentation
-- [ ] Implement automated tests
-- [ ] Add rate limiting
-- [ ] Add Docker support
+- [x] Express.js API foundation
+- [x] Basic text effect routing
+- [x] Input validation
+- [x] Upstream request timeout
+- [ ] Image URL extraction
+- [ ] More text effects
+- [ ] Interactive web interface
+- [ ] API documentation
+- [ ] Automated testing
+- [ ] Docker support
+- [ ] API key authentication
 
-Contributing
+🛠️ Built With
 
-Contributions are welcome!
+- "Node.js" (https://nodejs.org/)
+- "Express" (https://expressjs.com/)
+- "Axios" (https://axios-http.com/)
+- "TextPro.me" (https://textpro.me/)
+
+🤝 Contributing
+
+Contributions, suggestions, and bug reports are welcome.
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Make your changes.
 4. Test your changes.
-5. Submit a Pull Request.
+5. Open a Pull Request.
 
-Security
+Please keep contributions clean, documented, and focused.
 
-- Validate all incoming requests.
-- Avoid exposing sensitive credentials.
-- Respect the terms and usage policies of third-party services.
+🔐 Security & Usage
 
-Author
+- Never expose private credentials.
+- Validate user input.
+- Respect third-party service terms.
+- Avoid excessive requests to upstream services.
+- Do not use this project to access private user data.
 
-MD RIAD
+📄 License
 
-GitHub: https://github.com/ganja20
-
-Repository: https://github.com/ganja20/Textpro
-
-License
-
-No license has currently been specified. Check the repository for licensing updates.
+No license has been specified yet. Please check the repository for licensing information.
 
 ---
+
+<p align="center">
+  <b>TEXT PRO · CREATE SOMETHING DIFFERENT.</b>
+  <br/>
+  <sub>Simple APIs. Creative possibilities.</sub>
+</p>
