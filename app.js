@@ -1,42 +1,119 @@
+
 const express = require('express');
 const axios = require('axios');
-const bodyParser = require('body-parser');
 
 const app = express();
-const port = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Predefined URLs for different effects
-const textProUrls = [
-    'https://textpro.me/free-advanced-glow-text-effect-873.html',  // 1
-    'https://textpro.me/create-blackpink-logo-style-online-1001.html'  // 2
-    // Add more URLs here
-];
+const effects = {
+    1: {
+        name: 'Advanced Glow',
+        url: 'https://textpro.me/free-advanced-glow-text-effect-873.html'
+    },
+    2: {
+        name: 'Blackpink Logo',
+        url: 'https://textpro.me/create-blackpink-logo-style-online-1001.html'
+    }
+};
 
-async function createTextproEffect(url, text) {
+// Health check
+app.get('/health', (req, res) => {
+    res.json({
+        success: true,
+        name: 'TextPro API',
+        status: 'online'
+    });
+});
+
+// Available effects
+app.get('/effects', (req, res) => {
+    res.json({
+        success: true,
+        effects: Object.entries(effects).map(([id, effect]) => ({
+            id: Number(id),
+            name: effect.name
+        }))
+    });
+});
+
+// Generate text effect
+app.get('/textpro', async (req, res) => {
+    const number = Number(req.query.number);
+    const text = req.query.text;
+
+    if (!Number.isInteger(number) || !effects[number]) {
+        return res.status(400).json({
+            success: false,
+            message: 'Invalid effect number. Available effects: 1, 2.'
+        });
+    }
+
+    if (typeof text !== 'string' || !text.trim()) {
+        return res.status(400).json({
+            success: false,
+            message: 'Please provide text.'
+        });
+    }
+
+    if (text.length > 100) {
+        return res.status(400).json({
+            success: false,
+            message: 'Text must not exceed 100 characters.'
+        });
+    }
+
     try {
-        const response = await axios.post(url, new URLSearchParams({ text }), {
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3'
-            },
-            maxRedirects: 5 // Follow redirects
+        const effect = effects[number];
+
+        const response = await axios.post(
+            effect.url,
+            new URLSearchParams({
+                text: text.trim()
+            }),
+            {
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'User-Agent': 'Mozilla/5.0'
+                },
+                timeout: 15000,
+                maxRedirects: 5,
+                responseType: 'text'
+            }
+        );
+
+        res.json({
+            success: true,
+            effect: effect.name,
+            message: 'Upstream request completed.',
+            contentType: response.headers['content-type'] || 'unknown',
+            result: response.data
         });
 
-        // This is a simplified version, adjust based on actual response structure
-        const imageUrl = response.data; // Parse response data to extract image URL
-
-        return imageUrl;
     } catch (error) {
-        console.error('Error creating text effect:', error.response ? error.response.data : error.message);
-        throw new Error('Error creating text effect');
+        console.error('TextPro error:', error.message);
+
+        res.status(502).json({
+            success: false,
+            message: 'Unable to process request through TextPro.me.',
+            error: error.code === 'ECONNABORTED'
+                ? 'Request timeout'
+                : 'Upstream service error'
+        });
     }
-}
+});
 
-app.get('/textpro', async (req, res) => {
-    const { number, text } = req.query;
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: 'Route not found.'
+    });
+});
 
-    if (!number || !text) {
-        retur
+// Start server
+app.listen(PORT, () => {
+    console.log(`TextPro API running on port ${PORT}`);
+});
